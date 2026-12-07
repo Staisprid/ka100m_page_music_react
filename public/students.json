@@ -1,0 +1,48 @@
+[
+  {
+    "id": 1,
+    "name": "Анастасия Скворцова",
+    "age": 20,
+    "level": "100",
+    "photoUrl": "/images/Anastasia.jpg",
+    "averageGrade": 5,
+    "grades": [
+      { "subject": "Основы", "grade": 40,"progress": 30, "imgProgress":"/images/guitarfire.png", "imgShadow" : "/images/shadowpink.svg" },
+      { "subject": "Практика", "grade": 100,"progress": 100, "imgProgress":"/images/guitarsea.png", "imgShadow" : "/images/shadowpink.svg" },
+      { "subject": "Теория", "grade": 99,"progress": 95, "imgProgress":"/images/guitarblue.png", "imgShadow" : "/images/shadowpink.svg" },
+      { "subject": "Импровизация", "grade": 96,"progress": 80, "imgProgress":"/images/violet.png", "imgShadow" : "/images/shadowpink.svg" },
+      { "subject": "Техника", "grade": 98,"progress": 0, "imgProgress":"/images/guitargreen.png", "imgShadow" : "/images/shadowpink.svg" }
+    ],
+    "completedLessons": [
+      {
+        "subject": "Математика",
+        "lessonName": "Урок 1",
+        "date": "2023-10-01",
+        "grade": 5
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Антон Серебряков",
+    "age": 20,
+    "level": "90",
+    "photoUrl": "/images/Anton.jpg",
+    "averageGrade": 5.5,
+    "grades": [
+      { "subject": "Основы", "grade": 40,"progress": 50, "imgProgress":"/images/guitarfire.png", "imgShadow" : "/images/shadowpink.svg" },
+      { "subject": "Практика", "grade": 100,"progress": 20, "imgProgress":"/images/guitarsea.png", "imgShadow" : "/images/shadowpink.svg" },
+      { "subject": "Теория", "grade": 99,"progress": 100, "imgProgress":"/images/guitarblue.png", "imgShadow" : "/images/shadowpink.svg" },
+      { "subject": "Импровизация", "grade": 96,"progress": 95, "imgProgress":"/images/violet.png", "imgShadow" : "/images/shadowpink.svg" },
+      { "subject": "Техника", "grade": 98,"progress": 10,"imgProgress":"/images/guitargreen.png", "imgShadow" : "/images/shadowpink.svg" }
+    ],
+    "completedLessons": [
+      {
+        "subject": "Математика",
+        "lessonName": "Урок 1",
+        "date": "2023-10-01",
+        "grade": 5
+      }
+    ]
+  }
+]

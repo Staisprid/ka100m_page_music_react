@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import '@/styles/components.css';
+@import 'tailwindcss';
+
+@theme {
+  --font-*: initial;
+  --font-caveat: 'Caveat', 'cursive';
+  --font-montserrat: 'Montserrat', sans-serif;
+}
+
+html,
+body,
+#root,
+.app {
+  min-height: 100vh;
+  width: 100%;
+  /* overflow: hidden; */
+  font-family: var(--font-montserrat);
+  scroll-behavior: smooth;
+}
+
+/* 1. Убираем отступы у body, чтобы фон был впритык к краям */
+body {
+  margin: 0;
+}
+
+/* 2. Стили для всего сайта (html) */
+body {
+  background-image: url(../images/bg.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  line-height: normal;
+  text-align: justify;
+  hyphens: auto; /* Включаем автоматические переносы */
+}
+
+.students-table-container {
+  position: relative;
+}
+
+.students-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.students-table th,
+.students-table td {
+  text-align: left;
+}
+
+.student-tooltip {
+  max-width: 300px;
+}
+
+.tooltip-photo img {
+  border-radius: 50%;
+}
+
+.grades-preview p {
+  margin: 4px 0;
+}
+
+.lessons-table,
+.grades-table {
+  margin-top: 20px;
+}
+
+.header__menu-link {
+  text-decoration: none;
+  padding: 8px 16px;
+  display: block;
+  transition: all 0.3s ease;
+}
+
+.header__menu-link--active {
+  color: #81f481; /* красный цвет для активного пункта */
+}
+
+.search-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.search-icon {
+  position: absolute;
+  right: 1.4rem;
+  top: 35%;
+  transform: translateY(-50%);
+  pointer-events: none; /* Чтобы иконка не мешала клику в поле */
+  opacity: 0.5;
+}
+
+/* бургер */
+.progress-image-container {
+  position: relative;
+  overflow: hidden;
+  right: -35px;
+  top: -1rem;
+  border-radius: 10px;
+}
+
+.progress-shadow {
+  position: absolute;
+  right: 0;
+  height: 110%;
+  /* background: url('shadowpink.svg') no-repeat; */
+  transform: translateX(0); /* Исходное положение — слева */
+  transition: transform 0.3s ease;
+}
+
+.progress-back {
+  background: #81f481;
+}
+/* При изменении прогресса */
+/* .progress-shadow.filled {
+  transform: translateX(calc(100% + var(--progress, 0%)));
+} */
+@media (width <= 47.99875rem) {
+  .progress-image-container {
+    right: 4.9rem;
+  }
+  .foto-img {
+    /* position: absolute; */
+    margin-right: 0rem;
+  }
+}
