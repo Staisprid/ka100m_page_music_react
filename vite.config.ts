@@ -13,5 +13,5 @@ export default defineConfig({
     "@": path.resolve(__dirname, "./src")
    }
   },
-  base: 'ka100m_page_music_react',
+  base: '/ka100m_page_music_react/',
 })
