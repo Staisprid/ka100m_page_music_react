@@ -48,3 +48,6 @@ function App() {
 }
 
 export default App
+
+
+// вернуть в конце "build": "tsc -b && vite build", в package.json

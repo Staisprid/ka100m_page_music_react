@@ -31,14 +31,18 @@ import { LessonCircles } from '../components/LessonCircle';
 import { LessonCard } from '../components/LessonCard';
 import { topics } from '../data/lessonsData';
 
+import { lessons } from '../data/lessonsData'; 
+// верх удалить если не работает
+
 const ProgressLesson: React.FC = () => {
+  const lesson = lessons[0]; // удалить если не работает
   return (
     <ProgressProvider>
       <div style={{ fontFamily: 'Arial, sans-serif', maxWidth: '1200px', margin: '0 auto', padding: '20px' }}>
         <h1>Обучение музыке</h1>
         <TopicTabs topics={topics} />
         <LessonCircles/>
-        <LessonCard />
+        <LessonCard lesson={lesson} onBack={() => console.log('back')} />
       </div>
     </ProgressProvider>
   );

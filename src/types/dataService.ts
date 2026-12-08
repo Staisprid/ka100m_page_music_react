@@ -119,15 +119,29 @@ export interface TestQuestion {
   correctAnswerIndex: number;
 }
 
+// export interface Lesson {
+//   id: number;                    // число — как в базе
+//   lesson_number: number;
+//   title: string;
+//   topic_group: string;
+//   imageSrc?: string;             // готовые поля для LessonCard
+//   videoUrl?: string;
+//   theoryText?: string;
+//   questions: TestQuestion[];
+// }
 export interface Lesson {
-  id: number;                    // число — как в базе
-  lesson_number: number;
+  id: string;
+  topicId: string;
+  number: number;
   title: string;
-  topic_group: string;
-  imageSrc?: string;             // готовые поля для LessonCard
-  videoUrl?: string;
-  theoryText?: string;
-  questions: TestQuestion[];
+  imageSrc: string;
+  videoUrl?: string;   // добавить
+  theoryText?: string; // добавить
+  questions: {
+    text: string;
+    options: string[];
+    correctAnswerIndex: number;
+  }[];
 }
 
 // загрузка вопросов с уроками из базы
