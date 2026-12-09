@@ -415,11 +415,16 @@ export const LessonCard: React.FC<LessonCardProps> = ({ lesson, onBack }) => {
       )}
 
       {lesson.imageSrc && (
+        // <img
+        //   src={lesson.imageSrc}
+        //   alt={lesson.title}
+        //   style={{ width: '70%', borderRadius: '8px', padding: '5rem 0 0 15rem' }}
+        // />
         <img
-          src={lesson.imageSrc}
-          alt={lesson.title}
-          style={{ width: '70%', borderRadius: '8px', padding: '5rem 0 0 15rem' }}
-        />
+  src={`${import.meta.env.BASE_URL}images/${lesson.imageSrc}`}
+  alt={lesson.title}
+  style={{ width: '70%', borderRadius: '8px', padding: '5rem 0 0 15rem' }}
+/>
       )}
 
       {lesson.theoryText && (

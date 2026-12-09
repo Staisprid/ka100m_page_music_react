@@ -37,7 +37,7 @@ export const lessons: Lesson[] = [
     topicId: 'basics',
     number: 1,
     title: 'Введение в музыку',
-    imageSrc: '/images/ocnLes1.jpg', // Путь к картинке
+    imageSrc: 'ocnLes1.jpg', // Путь к картинке
     questions: [
       {
         text: 'Что такое ритм?',
@@ -51,7 +51,7 @@ export const lessons: Lesson[] = [
     topicId: 'basics',
     number: 2,
     title: 'Нотная грамота',
-    imageSrc: '/images/lesbasic1.jpg',
+    imageSrc: 'lesbasic1.jpg',
     questions: [
       {
         text: 'Какая нота находится на нижней линии нотного стана?',
@@ -65,7 +65,7 @@ export const lessons: Lesson[] = [
     topicId: 'basics',
     number: 3,
     title: 'Интервалы',
-    imageSrc: '/images/basics-3.jpg',
+    imageSrc: 'basics-3.jpg',
     questions: [
       {
         text: 'Сколько полутонов в большой терции?',
@@ -79,7 +79,7 @@ export const lessons: Lesson[] = [
     topicId: 'basics',
     number: 4,
     title: 'Нотная грамота',
-    imageSrc: '/images/basics-2.jpg',
+    imageSrc: 'basics-2.jpg',
     questions: [
       {
         text: 'Какая мелодия находится на нижней линии?',
@@ -93,7 +93,7 @@ export const lessons: Lesson[] = [
     topicId: 'basics',
     number: 5,
     title: 'Нота',
-    imageSrc: '/images/lesbasic1.jpg',
+    imageSrc: 'lesbasic1.jpg',
     questions: [
       {
         text: 'Какая нота находится на нижней линии нотного стана?',
@@ -108,7 +108,7 @@ export const lessons: Lesson[] = [
     topicId: 'theory',
     number: 1,
     title: 'Тональности',
-    imageSrc: '/images/theory-1.jpg',
+    imageSrc: 'theory-1.jpg',
     questions: [
       {
         text: 'Сколько знаков в тональности Соль-мажор?',
@@ -122,7 +122,7 @@ export const lessons: Lesson[] = [
     topicId: 'theory',
     number: 2,
     title: 'Тональности',
-    imageSrc: '/images/theory-1.jpg',
+    imageSrc: 'theory-1.jpg',
     questions: [
       {
         text: 'Сколько знаков в тональности Соль-мажор?',
@@ -136,7 +136,7 @@ export const lessons: Lesson[] = [
     topicId: 'theory',
     number: 3,
     title: 'Что-то там',
-    imageSrc: '/images/theory-1.jpg',
+    imageSrc: 'theory-1.jpg',
     questions: [
       {
         text: 'Сколько знаков в тональности Соль-мажор?',
@@ -153,7 +153,7 @@ export const lessons: Lesson[] = [
     topicId: 'practice',
     number: 1,
     title: 'Постановка рук',
-    imageSrc: '/images/practice-1.jpg',
+    imageSrc: 'practice-1.jpg',
     questions: [
       {
         text: 'Какое положение запястья считается верным?',
@@ -167,7 +167,7 @@ export const lessons: Lesson[] = [
     topicId: 'practice',
     number:2,
     title: 'Постановка рук',
-    imageSrc: '/images/practice-1.jpg',
+    imageSrc: 'practice-1.jpg',
     questions: [
       {
         text: 'Какое положение запястья считается верным?',
@@ -184,7 +184,7 @@ export const lessons: Lesson[] = [
     topicId: 'improvisation',
     number: 1,
     title: 'Основы импровизации',
-    imageSrc: '/images/improvisation-1.jpg',
+    imageSrc: 'improvisation-1.jpg',
     questions: [
       {
         text: 'С какой гаммы часто начинают обучение импровизации?',
