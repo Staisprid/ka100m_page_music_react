@@ -39,9 +39,12 @@ import StudentsTable from '../components/StudentsTable';
 import { loadStudents } from '../types/dataService';
 import type { StudentShortInfo } from '../types/student';
 
+import { useNavigate } from 'react-router';
+
 const StudentsListPage: React.FC = () => {
   const [students, setStudents] = useState<StudentShortInfo[]>([]);
   const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchStudents = async () => {
@@ -57,9 +60,13 @@ const StudentsListPage: React.FC = () => {
     fetchStudents();
   }, []);
 
+  // const handleStudentClick = (id: number) => {
+  //   window.location.href = `/student/${id}`;
+  // };
+
   const handleStudentClick = (id: number) => {
-    window.location.href = `/student/${id}`;
-  };
+  navigate(`/student/${id}`);
+};
 
   if (loading) {
     return <div>Загрузка рейтинга...</div>;
