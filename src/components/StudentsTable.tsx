@@ -79,7 +79,7 @@ const StudentsTable: React.FC<StudentsTableProps> = ({ students, onStudentClick,
       // age: 0, // или другое значение по умолчанию
       age: undefined,
       level: tooltipStudent.level,
-      photoUrl: tooltipStudent.photoUrl || "/images/avatar-placeholder.svg", // или путь к дефолтной картинке
+      photoUrl: tooltipStudent.photoUrl || "images/avatar-placeholder.svg", // или путь к дефолтной картинке
       averageGrade: tooltipStudent.averageGrade,
       grades: [],
       completedLessons: []

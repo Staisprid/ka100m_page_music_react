@@ -83,7 +83,7 @@ function First() {
                 </p>
                 <div className="teacher__block">
                     <div className="circle-frame">
-                        <img className="circle-frame__img" src="../images/Anton.jpg" alt="Ваше изображение здесь"/>
+                        <img className="circle-frame__img" src="images/Anton.jpg" alt="Ваше изображение здесь"/>
                     </div>
                     <div className="teacher__text">
                         <p className="text">
@@ -95,7 +95,7 @@ function First() {
                     </div>
 
                     <div className="circle-frame">
-                        <img className="circle-frame__img" src="../images/Anastasia.jpg" alt=" Ваше изображение здесь"/>
+                        <img className="circle-frame__img" src="images/Anastasia.jpg" alt=" Ваше изображение здесь"/>
                     </div>
                     <div className="teacher__text">
                         <p className="text">

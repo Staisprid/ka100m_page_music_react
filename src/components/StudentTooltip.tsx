@@ -65,7 +65,7 @@ const StudentTooltip: React.FC<StudentTooltipProps> = ({
             color: '#666',
             fontSize: '15px'
           }}>
-            <img src="/images/bg.png" alt="" />
+            <img src="images/bg.png" alt="" />
           </div>
         )}
       </div>

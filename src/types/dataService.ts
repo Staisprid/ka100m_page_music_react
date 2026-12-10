@@ -85,8 +85,8 @@ export async function loadStudent(id: number): Promise<Student | null> {
     progress: topicLessons.length
       ? Math.round((passedCount / topicLessons.length) * 100)
       : 0,
-    imgProgress: topicLessons[0]?.img_progress || '/images/progress.jpg',
-    imgShadow: topicLessons[0]?.img_shadow || '/images/progress-shadow.jpg',
+    imgProgress: topicLessons[0]?.img_progress || 'images/progress.jpg',
+    imgShadow: topicLessons[0]?.img_shadow || 'images/progress-shadow.jpg',
   };
   });
 

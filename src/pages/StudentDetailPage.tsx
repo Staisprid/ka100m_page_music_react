@@ -168,11 +168,11 @@ const StudentDetailPage: React.FC = () => {
               <div className="card-foto-img" style={{ display: 'flex', alignItems: 'center', marginBottom: '20px' }}>
                 <img
   className="foto-img"
-  src={student.photoUrl || '/images/avatar-placeholder.svg'}
+  src={student.photoUrl || 'images/avatar-placeholder.svg'}
   alt={student.name}
   style={{ width: '120px', height: '120px', borderRadius: '50%' }}
   onError={(e) => {
-    (e.target as HTMLImageElement).src = '/images/avatar-placeholder.svg';
+    (e.target as HTMLImageElement).src = 'images/avatar-placeholder.svg';
   }}
 />
               </div>
@@ -183,7 +183,7 @@ const StudentDetailPage: React.FC = () => {
               </div>
               <div className="card-level-name">{student.level}</div>
               <div className="card-bonus">
-                <img className="bonus-guitar" src="/images/Guitarr.svg" alt="Bonus picter" />
+                <img className="bonus-guitar" src="images/Guitarr.svg" alt="Bonus picter" />
               </div>
             </div>
 
@@ -210,8 +210,8 @@ const StudentDetailPage: React.FC = () => {
                           progress={lesson.progress}
                         /> */}
                         <ProgressImage
-                          src={lesson.imgProgress || '/images/progress.jpg'}
-                          shadowSrc={lesson.imgShadow || '/images/progress-shadow.jpg'}
+                          src={lesson.imgProgress || 'images/progress.jpg'}
+                          shadowSrc={lesson.imgShadow || 'images/progress-shadow.jpg'}
                           progress={lesson.progress}
                         />
                       </div>
