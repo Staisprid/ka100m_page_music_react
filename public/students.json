@@ -27,7 +27,7 @@
     "name": "Антон Серебряков",
     "age": 20,
     "level": "90",
-    "photoUrl": "images/Anton.jpg",
+    "photoUrl": "/ka100m_page_music_react/images/Anton.jpg",
     "averageGrade": 5.5,
     "grades": [
       { "subject": "Основы", "grade": 40,"progress": 50, "imgProgress":"images/guitarfire.png", "imgShadow" : "images/shadowpink.svg" },

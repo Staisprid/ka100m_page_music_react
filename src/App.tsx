@@ -13,6 +13,9 @@ import Footer from "./components/Footer";
 // import StudentProfile from './pages/StudentProfile';
 import StudentsListPage from './pages/StudentsListPage';
 import StudentDetailPage from './pages/StudentDetailPage';
+import TeacherCabinet from './pages/TeacherCabinet';
+
+import ProgressLesson from './pages/ProgressLesson';
 
 
 
@@ -30,13 +33,18 @@ function App() {
       <Route path="/Blog" element={<Blog/>}/>
       <Route path="*" element={<div>404</div>}/>
       {/* <Route path="/" element={<StudentDetailPage />} /> */}
-      <Route path="/Lesson/:subject" element={<Lessons />} />
 
+      {/* <Route path="/Lesson/:subject" element={<Lessons />} /> */}
+      
+      <Route path="/teacher" element={<TeacherCabinet/>}/>
       {/* <Route path="/" element={<StudentsList />} />
       <Route path="/student/:id" element={<StudentProfile />} /> */}
   
       <Route path="/" element={<StudentsListPage />} />
       <Route path="/student/:id" element={<StudentDetailPage />} />
+
+      
+<Route path="/lesson/:topic" element={<ProgressLesson />} />
       
      </Routes>
     <Footer/>
