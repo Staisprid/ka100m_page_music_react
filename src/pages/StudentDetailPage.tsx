@@ -139,7 +139,8 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import type { Student } from '../types/student';
 import { ProgressImage } from '../components/ProgressImage';
-import { loadStudent } from '../types/dataService';
+// import { loadStudent } from '../types/dataService';
+import { loadStudentCardData } from '../services/sheetsService';
 
 const StudentDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -149,7 +150,8 @@ const StudentDetailPage: React.FC = () => {
     const fetchStudent = async () => {
       if (!id) return;
       try {
-        const foundStudent = await loadStudent(parseInt(id, 10));
+        // const foundStudent = await loadStudent(parseInt(id, 10));
+        const foundStudent = await loadStudentCardData(Number(id));
         setStudent(foundStudent);
       } catch (error) {
         console.error('Ошибка загрузки данных студента:', error);

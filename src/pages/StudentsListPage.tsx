@@ -34,9 +34,67 @@
 // };
 
 // export default StudentsListPage;
+
+
+
+
+
+
+
+
+
+
+// import React, { useState, useEffect } from 'react';
+// import StudentsTable from '../components/StudentsTable';
+// import { loadStudents } from '../types/dataService';
+// import type { StudentShortInfo } from '../types/student';
+
+// import { useNavigate } from 'react-router';
+
+// const StudentsListPage: React.FC = () => {
+//   const [students, setStudents] = useState<StudentShortInfo[]>([]);
+//   const [loading, setLoading] = useState(true);
+//   const navigate = useNavigate();
+
+//   useEffect(() => {
+//     const fetchStudents = async () => {
+//       try {
+//         const data = await loadStudents();
+//         setStudents(data);
+//       } catch (error) {
+//         console.error('Ошибка загрузки студентов:', error);
+//       } finally {
+//         setLoading(false);
+//       }
+//     };
+//     fetchStudents();
+//   }, []);
+
+//   // const handleStudentClick = (id: number) => {
+//   //   window.location.href = `/student/${id}`;
+//   // };
+
+//   const handleStudentClick = (id: number) => {
+//   navigate(`/student/${id}`);
+// };
+
+//   if (loading) {
+//     return <div>Загрузка рейтинга...</div>;
+//   }
+
+//   return (
+//     <div className="students-list-page">
+//       <StudentsTable students={students} onStudentClick={handleStudentClick} />
+//     </div>
+//   );
+// };
+
+// export default StudentsListPage;
+
+
 import React, { useState, useEffect } from 'react';
 import StudentsTable from '../components/StudentsTable';
-import { loadStudents } from '../types/dataService';
+import { loadRankingTable } from '../services/sheetsService';
 import type { StudentShortInfo } from '../types/student';
 
 import { useNavigate } from 'react-router';
@@ -49,7 +107,7 @@ const StudentsListPage: React.FC = () => {
   useEffect(() => {
     const fetchStudents = async () => {
       try {
-        const data = await loadStudents();
+        const data = await loadRankingTable();
         setStudents(data);
       } catch (error) {
         console.error('Ошибка загрузки студентов:', error);
@@ -60,13 +118,9 @@ const StudentsListPage: React.FC = () => {
     fetchStudents();
   }, []);
 
-  // const handleStudentClick = (id: number) => {
-  //   window.location.href = `/student/${id}`;
-  // };
-
   const handleStudentClick = (id: number) => {
-  navigate(`/student/${id}`);
-};
+    navigate(`/student/${id}`);
+  };
 
   if (loading) {
     return <div>Загрузка рейтинга...</div>;

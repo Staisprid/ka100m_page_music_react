@@ -32,5 +32,7 @@ export interface Grade {
   grade: number;
   progress: number;
   photoGra?: string;
+  imgProgress?: string;  
+  imgShadow?: string;    
 }
 
