@@ -18,12 +18,15 @@ import TeacherCabinet from './pages/TeacherCabinet';
 import ProgressLesson from './pages/ProgressLesson';
 
 
+import MusicSnow from './components/MusicSnow';
+
 
 
 function App() {
   return (
     <div className="wrapper">
     <Header/>
+     <MusicSnow/>
      <Routes>
       <Route path="/" element={<First/>}/>
       <Route path="/Progress" element={<Progress/>}/>

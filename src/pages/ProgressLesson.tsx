@@ -303,10 +303,14 @@ interface LessonRow {
 const TOTAL_CIRCLES = 10;   // сколько кружков показываем всегда
 const UNLOCKED_COUNT = 3;   // сколько уроков открыто без пройденных предыдущих
 
+// Пока без авторизации — имя ученика берём отсюда.
+// Когда появится вход по коду, заменим на имя вошедшего.
 const CURRENT_STUDENT_NAME = 'Тестовый Ученик';
+
+// Ключ для запоминания "на чём остановился" (отдельно на каждую тему)
 const lastLessonKey = (topic: string) => `ka100m_last_lesson_${topic}`;
 
-// Локальные стили компонента: анимации, hover и адаптив кружков
+// Локальные стили: анимации, hover и адаптив кружков
 const componentStyles = `
   .lesson-circle {
     --circle-size: 48px;
@@ -326,7 +330,6 @@ const componentStyles = `
     border: 3px solid #fff !important;
     box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
   }
-  /* Плавное появление карточки урока при переключении */
   .lesson-fade {
     animation: lessonFadeIn 0.35s ease;
   }
@@ -334,25 +337,10 @@ const componentStyles = `
     from { opacity: 0; transform: translateY(8px); }
     to   { opacity: 1; transform: translateY(0); }
   }
-  /* На телефонах кружки крупнее — удобнее попадать пальцем */
   @media (max-width: 640px) {
     .lesson-circle { --circle-size: 56px; }
   }
 `;
-
-const tabStyle = (active: boolean): React.CSSProperties => ({
-  padding: '28px 20px',
-  minWidth: '150px',
-  textAlign: 'center' as const,
-  borderRadius: '10px',
-  color: '#fff',
-  fontWeight: active ? 700 : 400,
-  fontSize: '17px',
-  background: active ? '#8b7ae8' : '#6a1fd0',
-  border: 'none',
-  cursor: 'pointer',
-  transition: 'background 0.25s ease',
-});
 
 type Status = 'completed' | 'available' | 'locked';
 
@@ -424,7 +412,7 @@ const ProgressLesson: React.FC = () => {
       );
   }, []);
 
-  // Выбранный урок вычисляем: клик → localStorage → первый
+  // Выбранный урок вычисляем: клик → сохранённый → первый
   const selectedLesson = useMemo(() => {
     if (lessons.length === 0) return null;
     if (selectedId !== null) {
@@ -448,25 +436,70 @@ const ProgressLesson: React.FC = () => {
   };
 
   return (
-    <div style={{ fontFamily: 'Arial, sans-serif', maxWidth: '1200px', margin: '0 auto', padding: '20px' }}>
+    <div style={{ fontFamily: 'Inter, Arial, sans-serif', maxWidth: '1200px', margin: '0 auto', padding: '20px' }}>
       <style>{componentStyles}</style>
 
-      <h1 style={{ textAlign: 'center' }}>Обучение музыке</h1>
+      {/* --- ВЕРХ: заголовок + крупные фиолетовые табы тем --- */}
+      <div style={{ textAlign: 'center', marginBottom: '36px' }}>
+        <h1 style={{
+          color: '#ffffff',
+          fontSize: '40px',
+          fontWeight: 700,
+          marginBottom: '28px',
+          textShadow: '0 4px 12px rgba(0, 0, 0, 0.3)',
+          lineHeight: 1.1,
+        }}>
+          Обучение музыке
+        </h1>
 
-      {/* Табы тем */}
-      <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap', marginBottom: '40px' }}>
-        {topics.map(t => (
-          <button
-            key={t}
-            style={tabStyle(t === activeTopic)}
-            onClick={() => navigate(`/lesson/${encodeURIComponent(t)}`)}
-          >
-            {t}
-          </button>
-        ))}
+        <div style={{
+          display: 'flex',
+          justifyContent: 'center',
+          flexWrap: 'wrap',
+          gap: '14px',
+          maxWidth: '1000px',
+          margin: '0 auto',
+        }}>
+          {topics.map(t => {
+            const isActive = t === activeTopic;
+            return (
+              <button
+                key={t}
+                onClick={() => navigate(`/lesson/${encodeURIComponent(t)}`)}
+                style={{
+                  padding: '24px 36px',
+                  minWidth: '160px',
+                  textAlign: 'center',
+                  borderRadius: '14px',
+                  border: isActive ? '2px solid rgba(255, 255, 255, 0.9)' : '2px solid transparent',
+                  color: '#fff',
+                  fontSize: '19px',
+                  fontWeight: isActive ? 700 : 400,
+                  letterSpacing: '0.3px',
+                  cursor: 'pointer',
+                  background: isActive
+                    ? 'linear-gradient(135deg, #9d8bf0 0%, #8b7ae8 100%)'
+                    : 'linear-gradient(135deg, #7a2ce0 0%, #5a16b8 100%)',
+                  boxShadow: isActive
+                    ? '0 6px 20px rgba(139, 122, 232, 0.55)'
+                    : '0 4px 14px rgba(0, 0, 0, 0.25)',
+                  transition: 'all 0.25s cubic-bezier(0.4, 0, 0.2, 1)',
+                }}
+                onMouseEnter={e => {
+                  if (!isActive) e.currentTarget.style.transform = 'translateY(-3px)';
+                }}
+                onMouseLeave={e => {
+                  e.currentTarget.style.transform = 'translateY(0)';
+                }}
+              >
+                {t}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Кружки уроков: всегда 10 штук */}
+      {/* --- Кружки уроков: всегда 10 штук --- */}
       <div style={{ marginBottom: '30px' }}>
         <p style={{ color: '#cfc9f2', textAlign: 'center', marginBottom: '14px' }}>
           Уроков в теме: {lessons.length}
@@ -484,6 +517,7 @@ const ProgressLesson: React.FC = () => {
           {Array.from({ length: TOTAL_CIRCLES }, (_, idx) => {
             const lesson = lessons[idx];
 
+            // Заглушка: урока в базе пока нет — серый кружок без клика
             if (!lesson) {
               return (
                 <button
@@ -530,7 +564,7 @@ const ProgressLesson: React.FC = () => {
         </div>
       </div>
 
-      {/* Карточка урока: видео или текст сверху, тест под ним */}
+      {/* --- Карточка урока: видео или текст сверху, тест под ним --- */}
       <div
         style={{
           textAlign: 'center',
@@ -551,6 +585,7 @@ const ProgressLesson: React.FC = () => {
           <div key={selectedLesson.id} className="lesson-fade">
             <p style={{ fontSize: '20px', fontWeight: 700 }}>{selectedLesson.title}</p>
 
+            {/* Видео, если ссылка есть */}
             {selectedLesson.video_url ? (
               <div
                 style={{
@@ -572,11 +607,13 @@ const ProgressLesson: React.FC = () => {
                 />
               </div>
             ) : (
+              /* Текст, если видео ещё нет */
               <div style={{ marginTop: '12px', whiteSpace: 'pre-wrap', lineHeight: 1.5 }}>
                 {selectedLesson.content || 'Контент урока скоро появится.'}
               </div>
             )}
 
+            {/* Тест под контентом */}
             <LessonTest
               topic={activeTopic}
               lessonNumber={selectedLesson.lesson_number}
